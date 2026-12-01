@@ -1,0 +1,47 @@
+name: Compilar APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Instalar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Compilar la app
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Preparar el APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SaldoTigo.apk
+
+      - name: Guardar el APK en Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaldoTigo
+          path: SaldoTigo.apk
+
+      - name: Publicar el APK en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ github.run_number }}" SaldoTigo.apk \
+            --repo "${{ github.repository }}" \
+            --title "Saldo Tigo v${{ github.run_number }}" \
+            --notes "Descarga SaldoTigo.apk desde tu teléfono Android e instálalo."
