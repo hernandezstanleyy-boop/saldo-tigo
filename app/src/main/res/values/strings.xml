@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Saldo Tigo</string>
+
+    <!-- Widget -->
+    <string name="widget_titulo">Tigo · Internet</string>
+    <string name="widget_descripcion">Muestra los megas que te quedan de Tigo</string>
+    <string name="refrescar">Actualizar</string>
+    <string name="consultando">Consultando a Tigo…</string>
+    <string name="widget_configurar">Toca aquí para configurar</string>
+    <string name="ilimitado">Ilimitado</string>
+    <string name="sin_datos">—</string>
+    <string name="de_total">de %1$s</string>
+    <string name="vence">vence %1$s</string>
+    <string name="fuente_tigo_corta">Tigo %1$s</string>
+    <string name="fuente_manual_corta">Anotado %1$s</string>
+    <string name="usaste_corto">%1$s · usaste %2$s</string>
+
+    <!-- Pantalla principal -->
+    <string name="te_quedan">Te quedan</string>
+    <string name="estado_sin_datos">Todavía no hay datos. Consulta a Tigo o escribe tus megas más abajo.</string>
+    <string name="estado_tigo">Dato de Tigo: %1$s.</string>
+    <string name="estado_manual">Lo anotaste: %1$s.</string>
+    <string name="estado_usado">%1$s Desde entonces usaste %2$s (lo cuenta tu teléfono).</string>
+    <string name="estado_sin_contador">%1$s El contador automático está apagado, por eso no baja solo.</string>
+
+    <string name="titulo_permisos">1. Permisos</string>
+    <string name="permiso_uso_ok">✓ Contador automático activado. Los megas bajan solos mientras navegas.</string>
+    <string name="permiso_uso_falta">Contador automático apagado. Actívalo para que el widget descuente los megas que vas usando.</string>
+    <string name="dar_permiso_uso">Activar contador</string>
+    <string name="busca_la_app">Busca Saldo Tigo en la lista y activa el permiso</string>
+    <string name="permiso_tel_ok">✓ La app puede consultar tu saldo con el código de Tigo.</string>
+    <string name="permiso_tel_falta">Permite que la app marque el código de saldo de Tigo por ti.</string>
+    <string name="dar_permiso_tel">Permitir consultar</string>
+    <string name="permiso_negado">Si no aparece la ventana, ve a Ajustes, Apps, Saldo Tigo, Permisos.</string>
+
+    <string name="titulo_consultar">2. Consultar a Tigo</string>
+    <string name="explica_codigo">La app marca este código y lee la respuesta. Si un código te abre un menú, prueba con la opción directa, por ejemplo *611*1#.</string>
+    <string name="hint_codigo">Código, por ejemplo *725#</string>
+    <string name="consultar_ahora">Consultar ahora</string>
+    <string name="respuesta_vacia">Aquí vas a ver lo que responde Tigo.</string>
+    <string name="respuesta_de_tigo">Respuesta de Tigo (%1$s):\n%2$s</string>
+    <string name="nota_costo">Tigo puede cobrar si consultas muchas veces al día. Por eso la app solo consulta cuando tú lo pides.</string>
+    <string name="escribe_codigo">Escribe un código, por ejemplo *725#</string>
+
+    <string name="ussd_ok">Listo, Tigo respondió con tus megas</string>
+    <string name="ussd_sin_megas">Tigo respondió, pero no venían megas. Prueba otro código o escríbelos a mano.</string>
+    <string name="ussd_sin_respuesta">Tigo no respondió. Prueba de nuevo en un momento.</string>
+    <string name="ussd_fallo">Tigo no aceptó el código (error %1$d). Prueba con otro.</string>
+    <string name="ussd_sin_permiso">Falta el permiso para consultar. Dalo desde la app.</string>
+    <string name="ussd_no_disponible">Este teléfono no deja consultar códigos desde apps.</string>
+    <string name="ussd_ocupado">Ya hay una consulta en curso.</string>
+
+    <string name="titulo_manual">3. O escribe tus megas a mano</string>
+    <string name="explica_manual">Mira tus megas en Mi Tigo o marcando *611#, escríbelos aquí y el contador los irá bajando solo.</string>
+    <string name="hint_megas">Cantidad</string>
+    <string name="unidad_mb">MB</string>
+    <string name="unidad_gb">GB</string>
+    <string name="hint_vence">Vence (opcional), por ejemplo 15/12</string>
+    <string name="paquete_nuevo">Es un paquete nuevo (recién comprado)</string>
+    <string name="guardar">Guardar</string>
+    <string name="guardado">Guardado</string>
+    <string name="escribe_cantidad">Escribe cuántos megas te quedan</string>
+
+    <string name="titulo_widget">4. Pon el widget</string>
+    <string name="explica_widget">Toca el botón. Si no funciona: mantén presionado un espacio vacío de la pantalla de inicio, entra a Widgets y busca Saldo Tigo.</string>
+    <string name="poner_widget">Poner widget en la pantalla</string>
+    <string name="widget_manual">Mantén presionada la pantalla de inicio, entra a Widgets y busca Saldo Tigo</string>
+    <string name="no_se_pudo_abrir_ajustes">No se pudo abrir Ajustes. Búscalo en Ajustes, Acceso a datos de uso.</string>
+    <string name="nota_estimado">Entre consultas, los megas se calculan con el contador de datos del teléfono. Es un estimado: lo exacto siempre es lo que diga Tigo.</string>
+</resources>

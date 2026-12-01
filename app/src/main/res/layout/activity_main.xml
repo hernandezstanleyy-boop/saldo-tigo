@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Tarjeta grande con lo que te queda -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_fondo"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/te_quedan"
+                android:textColor="@color/blanco_suave"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tv_cantidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sin_datos"
+                android:textColor="@color/blanco"
+                android:textSize="44sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_detalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/blanco_suave"
+                android:textSize="14sp" />
+
+            <ProgressBar
+                android:id="@+id/barra"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="10dp"
+                android:max="100"
+                android:progressDrawable="@drawable/barra_progreso"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_estado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/blanco_suave"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 1. Permisos -->
+        <TextView
+            style="@style/Titulo"
+            android:text="@string/titulo_permisos" />
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                android:id="@+id/tv_permiso_uso"
+                style="@style/Texto" />
+
+            <Button
+                android:id="@+id/btn_permiso_uso"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dar_permiso_uso" />
+
+            <TextView
+                android:id="@+id/tv_permiso_tel"
+                style="@style/Texto"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/btn_permiso_tel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dar_permiso_tel" />
+        </LinearLayout>
+
+        <!-- 2. Consultar a Tigo con código -->
+        <TextView
+            style="@style/Titulo"
+            android:text="@string/titulo_consultar" />
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                style="@style/Texto"
+                android:text="@string/explica_codigo" />
+
+            <EditText
+                android:id="@+id/et_codigo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_codigo"
+                android:inputType="phone"
+                android:maxLines="1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_cod_725"
+                    style="@style/BotonCodigo"
+                    android:text="*725#" />
+
+                <Button
+                    android:id="@+id/btn_cod_611"
+                    style="@style/BotonCodigo"
+                    android:text="*611#" />
+
+                <Button
+                    android:id="@+id/btn_cod_123"
+                    style="@style/BotonCodigo"
+                    android:text="*123#" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_consultar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/consultar_ahora" />
+
+            <TextView
+                android:id="@+id/tv_respuesta"
+                style="@style/Texto"
+                android:layout_marginTop="10dp"
+                android:textIsSelectable="true"
+                android:textSize="14sp" />
+
+            <TextView
+                style="@style/Nota"
+                android:text="@string/nota_costo" />
+        </LinearLayout>
+
+        <!-- 3. Escribir a mano -->
+        <TextView
+            style="@style/Titulo"
+            android:text="@string/titulo_manual" />
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                style="@style/Texto"
+                android:text="@string/explica_manual" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/et_megas"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/hint_megas"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+
+                <RadioGroup
+                    android:id="@+id/rg_unidad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rb_mb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/unidad_mb" />
+
+                    <RadioButton
+                        android:id="@+id/rb_gb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/unidad_gb" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/et_vence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_vence"
+                android:inputType="text"
+                android:maxLines="1" />
+
+            <CheckBox
+                android:id="@+id/cb_nuevo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/paquete_nuevo" />
+
+            <Button
+                android:id="@+id/btn_guardar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/guardar" />
+        </LinearLayout>
+
+        <!-- 4. Widget -->
+        <TextView
+            style="@style/Titulo"
+            android:text="@string/titulo_widget" />
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                style="@style/Texto"
+                android:text="@string/explica_widget" />
+
+            <Button
+                android:id="@+id/btn_widget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/poner_widget" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Nota"
+            android:layout_marginBottom="24dp"
+            android:text="@string/nota_estimado" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono: cuatro barritas de señal, la última en celeste -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M33,64h7v11h-7z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M45,56h7v19h-7z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M57,46h7v29h-7z" />
+    <path
+        android:fillColor="#FF4FC3F7"
+        android:pathData="M69,34h7v41h-7z" />
+</vector>

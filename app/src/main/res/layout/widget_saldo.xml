@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_fondo"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:paddingLeft="14dp"
+    android:paddingTop="8dp"
+    android:paddingRight="6dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/w_titulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:text="@string/widget_titulo"
+            android:textColor="@color/blanco_suave"
+            android:textSize="13sp" />
+
+        <ImageView
+            android:id="@+id/w_refrescar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="@string/refrescar"
+            android:padding="8dp"
+            android:src="@drawable/ic_refrescar" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/w_cantidad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:paddingRight="8dp"
+        android:text="@string/sin_datos"
+        android:textColor="@color/blanco"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/w_detalle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingRight="8dp"
+        android:text="@string/widget_configurar"
+        android:textColor="@color/blanco_suave"
+        android:textSize="12sp" />
+
+    <ProgressBar
+        android:id="@+id/w_barra"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="8dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/barra_progreso"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/w_estado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingRight="8dp"
+        android:textColor="@color/blanco_suave"
+        android:textSize="11sp"
+        android:visibility="gone" />
+</LinearLayout>

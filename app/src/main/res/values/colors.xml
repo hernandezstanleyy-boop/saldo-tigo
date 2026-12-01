@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="azul_tigo">#FF00377D</color>
+    <color name="azul_oscuro">#FF00205B</color>
+    <color name="azul_medio">#FF0072CE</color>
+    <color name="celeste">#FF4FC3F7</color>
+    <color name="blanco">#FFFFFFFF</color>
+    <color name="blanco_suave">#CCFFFFFF</color>
+    <color name="fondo">#FFF2F5FA</color>
+    <color name="borde">#FFE5E7EB</color>
+    <color name="texto">#FF1F2937</color>
+    <color name="texto_suave">#FF6B7280</color>
+</resources>
