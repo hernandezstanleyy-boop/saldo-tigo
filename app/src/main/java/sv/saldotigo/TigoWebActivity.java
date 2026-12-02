@@ -4,18 +4,27 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
+import android.net.http.SslError;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Message;
+import android.webkit.ConsoleMessage;
 import android.webkit.CookieManager;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -33,6 +42,7 @@ public class TigoWebActivity extends Activity {
     private static final String HOST_MI_TIGO = "mi.tigo.com.sv";
     private static final long CADA_MS = 3000L;
     private static final int INTENTOS_MAX = 14;
+    private static final int LOG_MAX = 40;
     private static final String JS_TEXTO =
             "(function(){return document.body ? document.body.innerText : '';})()";
 
@@ -42,6 +52,8 @@ public class TigoWebActivity extends Activity {
     private boolean auto;
     private boolean termino;
     private int intentos;
+    /** Registro corto de lo que pasa en la página (sin parámetros de las direcciones). */
+    private final List<String> registro = new ArrayList<>();
 
     private final Runnable sondeo = new Runnable() {
         @Override
@@ -87,6 +99,7 @@ public class TigoWebActivity extends Activity {
 
         findViewById(R.id.web_cerrar).setOnClickListener(v -> finish());
         findViewById(R.id.web_leer).setOnClickListener(v -> leerPagina(true));
+        findViewById(R.id.web_detalles).setOnClickListener(v -> mostrarDetalles());
 
         configurarWeb();
         web.loadUrl(guardada != null ? guardada : URL_INICIO);
@@ -101,7 +114,12 @@ public class TigoWebActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        // Como Chrome: deja pasar imágenes http dentro de https, pero sigue bloqueando scripts http.
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        // Algunos botones de inicio de sesión abren la página en una ventana nueva.
+        s.setSupportMultipleWindows(true);
+        s.setJavaScriptCanOpenWindowsAutomatically(true);
+        anotar("WebView: " + s.getUserAgentString());
 
         CookieManager cookies = CookieManager.getInstance();
         cookies.setAcceptCookie(true);
@@ -110,21 +128,147 @@ public class TigoWebActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (!request.isForMainFrame()) {
+                    return false;
+                }
                 Uri u = request.getUrl();
                 if (esTigo(u)) {
                     return false;
                 }
-                // Otras direcciones se abren en el navegador, no aquí, para no leer páginas ajenas.
-                if ("https".equalsIgnoreCase(u.getScheme())) {
-                    try {
-                        startActivity(new Intent(Intent.ACTION_VIEW, u));
-                    } catch (ActivityNotFoundException ignorar) {
-                        // no hay navegador
-                    }
+                abrirFuera(u);
+                return true;
+            }
+
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                anotar("cargando " + corto(url));
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                anotar("listo " + corto(url));
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                anotar("ERROR " + error.getErrorCode() + " " + error.getDescription() + " en "
+                        + corto(request.getUrl() == null ? null : request.getUrl().toString()));
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse respuesta) {
+                anotar("HTTP " + respuesta.getStatusCode() + " en "
+                        + corto(request.getUrl() == null ? null : request.getUrl().toString()));
+            }
+
+            @Override
+            public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                handler.cancel();
+                anotar("SSL rechazado en " + corto(error.getUrl()));
+            }
+        });
+
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage m) {
+                ConsoleMessage.MessageLevel nivel = m.messageLevel();
+                if (nivel == ConsoleMessage.MessageLevel.ERROR || nivel == ConsoleMessage.MessageLevel.WARNING) {
+                    anotar("JS " + recortar(m.message(), 160) + " (" + corto(m.sourceId()) + ":" + m.lineNumber() + ")");
                 }
+                return false;
+            }
+
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                final WebView temporal = new WebView(TigoWebActivity.this);
+                temporal.setWebViewClient(new WebViewClient() {
+                    private boolean usado;
+
+                    private void ir(String url) {
+                        if (usado || url == null || url.startsWith("about:")) {
+                            return;
+                        }
+                        usado = true;
+                        anotar("ventana nueva " + corto(url));
+                        Uri u = Uri.parse(url);
+                        if (esTigo(u)) {
+                            web.loadUrl(url);
+                        } else {
+                            abrirFuera(u);
+                        }
+                        handler.post(temporal::destroy);
+                    }
+
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
+                        ir(request.getUrl() == null ? null : request.getUrl().toString());
+                        return true;
+                    }
+
+                    @Override
+                    public void onPageStarted(WebView v, String url, Bitmap favicon) {
+                        ir(url);
+                    }
+                });
+                WebView.WebViewTransport transporte = (WebView.WebViewTransport) resultMsg.obj;
+                transporte.setWebView(temporal);
+                resultMsg.sendToTarget();
                 return true;
             }
         });
+    }
+
+    /** Otras direcciones se abren en el navegador, no aquí, para no leer páginas ajenas. */
+    private void abrirFuera(Uri u) {
+        anotar("abrí fuera " + corto(u == null ? null : u.toString()));
+        if (u != null && "https".equalsIgnoreCase(u.getScheme())) {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, u));
+            } catch (ActivityNotFoundException ignorar) {
+                // no hay navegador
+            }
+        }
+    }
+
+    private void anotar(String linea) {
+        registro.add(linea);
+        while (registro.size() > LOG_MAX) {
+            registro.remove(0);
+        }
+    }
+
+    private void mostrarDetalles() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(corto(web.getUrl())).append("\n");
+        for (String l : registro) {
+            sb.append("\n").append(l);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.web_detalles_titulo)
+                .setMessage(sb.toString())
+                .setPositiveButton(R.string.web_aceptar, null)
+                .show();
+    }
+
+    /** Solo servidor y ruta: sin parámetros, que pueden traer códigos de sesión. */
+    private static String corto(String url) {
+        if (url == null || url.isEmpty()) {
+            return "(vacío)";
+        }
+        Uri u = Uri.parse(url);
+        if (u.getHost() == null) {
+            return recortar(url, 40);
+        }
+        String ruta = u.getPath() == null ? "" : u.getPath();
+        return recortar(u.getHost() + ruta, 80);
+    }
+
+    private static String recortar(String texto, int max) {
+        if (texto == null) {
+            return "";
+        }
+        String t = texto.replaceAll("\\s+", " ").trim();
+        return t.length() > max ? t.substring(0, max) + "…" : t;
     }
 
     /** Lee el texto de la página actual y, si trae paquetes, los guarda. */

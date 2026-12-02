@@ -52,12 +52,14 @@
 
     <!-- Mi Tigo web -->
     <string name="web_titulo">Mi Tigo</string>
-    <string name="web_estado_inicio">Inicia sesión con tu número. Cuando veas tus paquetes de internet, toca Leer mis megas.</string>
+    <string name="web_estado_inicio">Inicia sesión con tu número. Cuando veas tus paquetes de internet, toca Leer mis megas. ¿No avanza? Toca Detalles.</string>
     <string name="web_estado_auto">Actualizando tus megas…</string>
     <string name="web_estado_sesion">Tu sesión de Tigo venció. Inicia sesión otra vez y toca Leer mis megas.</string>
     <string name="web_estado_no_encontre">No encontré tus paquetes. Abre la pantalla de consumos y toca Leer mis megas.</string>
     <string name="web_leer">Leer mis megas</string>
     <string name="web_cerrar">Cerrar</string>
+    <string name="web_detalles">Detalles</string>
+    <string name="web_detalles_titulo">Qué está pasando</string>
     <string name="web_aceptar">Aceptar</string>
     <string name="web_ve_a_mi_tigo">Primero entra a Mi Tigo e inicia sesión.</string>
     <string name="web_ok">Listo, leí tus megas (%1$d paquetes)</string>

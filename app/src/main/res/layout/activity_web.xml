@@ -34,6 +34,13 @@
             android:text="@string/web_cerrar" />
 
         <Button
+            android:id="@+id/web_detalles"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/web_detalles" />
+
+        <Button
             android:id="@+id/web_leer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
