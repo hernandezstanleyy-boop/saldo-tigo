@@ -60,7 +60,7 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- 1. Permisos -->
+        <!-- 1. Permiso del contador -->
         <TextView
             style="@style/Titulo"
             android:text="@string/titulo_permisos" />
@@ -76,20 +76,79 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dar_permiso_uso" />
-
-            <TextView
-                android:id="@+id/tv_permiso_tel"
-                style="@style/Texto"
-                android:layout_marginTop="12dp" />
-
-            <Button
-                android:id="@+id/btn_permiso_tel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/dar_permiso_tel" />
         </LinearLayout>
 
-        <!-- 2. Consultar a Tigo con código -->
+        <!-- 2. Conectar con Mi Tigo web -->
+        <TextView
+            style="@style/Titulo"
+            android:text="@string/titulo_web" />
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                style="@style/Texto"
+                android:text="@string/explica_web" />
+
+            <Button
+                android:id="@+id/btn_web"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/abrir_web" />
+
+            <TextView
+                style="@style/Nota"
+                android:text="@string/nota_web" />
+        </LinearLayout>
+
+        <!-- 3. Qué paquetes cuentan (solo aparece si ya se leyeron paquetes) -->
+        <TextView
+            android:id="@+id/tv_titulo_paquetes"
+            style="@style/Titulo"
+            android:text="@string/titulo_paquetes"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/card_paquetes"
+            style="@style/Tarjeta"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/Texto"
+                android:text="@string/explica_paquetes" />
+
+            <LinearLayout
+                android:id="@+id/ll_paquetes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical" />
+
+            <TextView
+                style="@style/Nota"
+                android:text="@string/nota_paquetes" />
+        </LinearLayout>
+
+        <!-- 4. Widget -->
+        <TextView
+            style="@style/Titulo"
+            android:text="@string/titulo_widget" />
+
+        <LinearLayout style="@style/Tarjeta">
+
+            <TextView
+                style="@style/Texto"
+                android:text="@string/explica_widget" />
+
+            <Button
+                android:id="@+id/btn_widget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/poner_widget" />
+        </LinearLayout>
+
+        <!-- Otra opción: código de Tigo -->
         <TextView
             style="@style/Titulo"
             android:text="@string/titulo_consultar" />
@@ -99,6 +158,17 @@
             <TextView
                 style="@style/Texto"
                 android:text="@string/explica_codigo" />
+
+            <TextView
+                android:id="@+id/tv_permiso_tel"
+                style="@style/Texto"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/btn_permiso_tel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dar_permiso_tel" />
 
             <EditText
                 android:id="@+id/et_codigo"
@@ -113,11 +183,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btn_cod_725"
-                    style="@style/BotonCodigo"
-                    android:text="*725#" />
 
                 <Button
                     android:id="@+id/btn_cod_611"
@@ -148,7 +213,7 @@
                 android:text="@string/nota_costo" />
         </LinearLayout>
 
-        <!-- 3. Escribir a mano -->
+        <!-- Otra opción: escribir a mano -->
         <TextView
             style="@style/Titulo"
             android:text="@string/titulo_manual" />
@@ -215,25 +280,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/guardar" />
-        </LinearLayout>
-
-        <!-- 4. Widget -->
-        <TextView
-            style="@style/Titulo"
-            android:text="@string/titulo_widget" />
-
-        <LinearLayout style="@style/Tarjeta">
-
-            <TextView
-                style="@style/Texto"
-                android:text="@string/explica_widget" />
-
-            <Button
-                android:id="@+id/btn_widget"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/poner_widget" />
         </LinearLayout>
 
         <TextView

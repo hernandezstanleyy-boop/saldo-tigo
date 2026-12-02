@@ -25,6 +25,21 @@ final class Formato {
         return decimal(mb, mb >= 100 ? 0 : 1) + " MB";
     }
 
+    /** 142_000_000 ms → "1 d 16 h", 5 horas 30 min → "5 h 30 min". */
+    static String duracion(long ms) {
+        long min = Math.max(0, ms) / 60000L;
+        long d = min / 1440;
+        long h = (min % 1440) / 60;
+        long m = min % 60;
+        if (d > 0) {
+            return h > 0 ? d + " d " + h + " h" : d + " d";
+        }
+        if (h > 0) {
+            return m > 0 ? h + " h " + m + " min" : h + " h";
+        }
+        return Math.max(1, m) + " min";
+    }
+
     /** Redondea y quita ceros sobrantes: 2.50 → "2.5", 3.00 → "3". */
     static String decimal(double v, int decimales) {
         String s = String.format(Locale.US, "%." + decimales + "f", v);

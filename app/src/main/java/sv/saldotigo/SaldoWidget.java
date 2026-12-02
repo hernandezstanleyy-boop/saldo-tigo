@@ -73,10 +73,19 @@ public class SaldoWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(R.id.w_raiz, pAbrir);
 
-        // Tocar la flechita actualiza.
-        Intent refrescar = new Intent(context, RefrescarReceiver.class);
-        PendingIntent pRefrescar = PendingIntent.getBroadcast(context, 1, refrescar,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        // Tocar la flechita actualiza: si ya leíste Mi Tigo web, vuelve a abrirlo unos segundos
+        // y lee los megas solo; si no, consulta por código o recalcula con el contador.
+        PendingIntent pRefrescar;
+        if (SaldoStore.urlWeb(context) != null) {
+            Intent web = new Intent(context, TigoWebActivity.class);
+            web.putExtra(TigoWebActivity.EXTRA_AUTO, true);
+            pRefrescar = PendingIntent.getActivity(context, 2, web,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        } else {
+            Intent refrescar = new Intent(context, RefrescarReceiver.class);
+            pRefrescar = PendingIntent.getBroadcast(context, 1, refrescar,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        }
         v.setOnClickPendingIntent(R.id.w_refrescar, pRefrescar);
 
         return v;

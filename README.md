@@ -2,35 +2,35 @@
 
 Widget para la pantalla de inicio que muestra cuántos megas te quedan de tu plan Tigo El Salvador.
 
-- **Consulta a Tigo** marcando el código de saldo (`*725#`, `*611#`, `*123#` o el que tú pongas) sin abrir el marcador, y lee la respuesta.
-- **Va bajando solo**: entre consultas resta los megas que gasta tu teléfono, con el contador de datos de Android. No consume megas ni saldo.
-- **Si el código no trae megas**, los escribes a mano (los ves en Mi Tigo) y el contador sigue desde ahí.
-- La barra muestra cuánto queda del paquete, y el número se pone naranja cuando te quedan menos de 200 MB.
+- **Lee Mi Tigo web**: la app abre `mi.tigo.com.sv` adentro, tú inicias sesión con tu número y la app lee los paquetes que ahí se ven (por ejemplo "4.21 GB disponibles de 4.5 GB, vence en 1 día 16 horas"). La clave y el código por SMS los escribes tú en la página de Tigo; la app nunca los ve.
+- **Tú eliges qué paquetes suman**: los de redes o WhatsApp no vienen marcados, porque solo sirven para esas apps.
+- **Va bajando solo**: entre lecturas resta los megas que gasta tu teléfono, con el contador de datos de Android.
+- **Otras opciones**: consultar con un código de Tigo (solo si responde con tus megas directamente) o escribirlos a mano.
+- La barra muestra cuánto queda, y el número se pone naranja cuando quedan menos de 200 MB.
 
 ## Cómo sacar el APK
 
-1. Sube todos los archivos de esta carpeta a un repositorio de GitHub (incluida la carpeta `.github`).
+1. Sube los archivos a un repositorio de GitHub (incluida la carpeta `.github`).
 2. GitHub Actions compila la app sola. Tarda unos 3 a 5 minutos.
-3. El archivo `SaldoTigo.apk` aparece en **Releases**, a la derecha de la página del repositorio.
+3. El archivo `SaldoTigo.apk` aparece en **Releases**.
 
 ## Cómo instalar y usar
 
-1. Descarga `SaldoTigo.apk` en tu teléfono y ábrelo. Si Android te pregunta, permite "Instalar apps desconocidas". Si Play Protect avisa, toca "Instalar de todas formas".
+1. Descarga `SaldoTigo.apk` en tu teléfono y ábrelo. Permite "Instalar apps desconocidas" y, si Play Protect avisa, toca "Instalar de todas formas".
 2. Abre **Saldo Tigo**:
-   - **Activar contador**: busca Saldo Tigo en la lista y activa el permiso.
-   - **Permitir consultar**: acepta el permiso de llamadas. Sirve para marcar el código de Tigo.
-   - **Consultar ahora**: prueba los códigos. Si la respuesta trae tus megas, listo.
-   - Si ningún código trae megas, escríbelos a mano en el paso 3.
+   - **Activar contador**: si dice "Controlado por ajustes restringidos", ve a la información de la app, toca ⋮ y elige "Permitir ajustes restringidos"; luego activa el permiso.
+   - **Abrir Mi Tigo**: inicia sesión, abre la pantalla donde ves tus paquetes y toca **Leer mis megas**.
+   - En **Qué paquetes cuentan**, marca los que quieres sumar.
 3. Toca **Poner widget en la pantalla**.
 
-En el widget, la flechita vuelve a consultar a Tigo, pero solo si el código ya funcionó antes. Si no, solo recalcula con el contador. Al tocar el resto del widget se abre la app.
+La flechita del widget abre Mi Tigo unos segundos, lee tus megas y se cierra sola. Si la sesión de Tigo venció, te pide iniciar sesión otra vez.
 
-## Detalles
+## Notas
 
 - Android 8.0 o más nuevo.
-- La app solo consulta a Tigo cuando tú lo pides, porque muchas consultas al día podrían tener costo.
-- El widget se actualiza solo cada 30 minutos usando el contador del teléfono.
-- Cada compilación publica un APK nuevo. Se instala encima del anterior sin perder tus datos.
+- Cargar Mi Tigo gasta algunos megas.
+- Entre lecturas el número es un estimado: el contador del teléfono no sabe de cuál paquete sale cada consumo.
+- La copia de seguridad de Android está apagada para que tu sesión de Mi Tigo no se respalde en la nube.
 
 ## Código
 
@@ -39,9 +39,12 @@ En el widget, la flechita vuelve a consultar a Tigo, pero solo si el código ya 
 | Archivo | Qué hace |
 |---|---|
 | `SaldoWidget.java` | Dibuja el widget |
-| `RefrescarReceiver.java` | Botón de actualizar del widget |
-| `ConsultaUssd.java` | Marca el código de Tigo y recibe la respuesta |
-| `SaldoParser.java` | Saca los megas y la fecha de vencimiento del texto de Tigo |
+| `TigoWebActivity.java` | Abre Mi Tigo web y lee el texto de la página |
+| `PaquetesParser.java` | Saca cada paquete (nombre, megas, vencimiento) del texto de Mi Tigo |
+| `JsText.java` | Convierte la respuesta de la página en texto normal |
+| `SaldoStore.java` | Guarda paquetes y saldo, y calcula lo que queda |
 | `UsoDatos.java` | Lee el contador de datos móviles del teléfono |
-| `SaldoStore.java` | Guarda el saldo y calcula lo que queda |
+| `ConsultaUssd.java` | Marca un código de Tigo y recibe la respuesta |
+| `SaldoParser.java` | Saca los megas del texto de una respuesta por código |
+| `RefrescarReceiver.java` | Botón de actualizar cuando no hay Mi Tigo conectado |
 | `MainActivity.java` | Pantalla de la app |

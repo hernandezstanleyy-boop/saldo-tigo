@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Para marcar el código de saldo de Tigo (*725#, *611#...) sin abrir el marcador -->
+    <!-- Para abrir Mi Tigo web dentro de la app -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Para marcar un código de saldo de Tigo (*611#...) sin abrir el marcador -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <!-- Solo Android 9 o menos: leer el contador de datos de la SIM -->
     <uses-permission
@@ -17,8 +19,9 @@
         android:name="android.hardware.telephony"
         android:required="false" />
 
+    <!-- allowBackup apagado: así la sesión de Mi Tigo no se copia a la nube de Google -->
     <application
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
@@ -33,6 +36,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".TigoWebActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:label="@string/web_titulo"
+            android:windowSoftInputMode="adjustResize" />
 
         <receiver
             android:name=".SaldoWidget"
